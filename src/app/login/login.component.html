@@ -1,0 +1,98 @@
+<div class="login-wrapper">
+
+  <h1 class="main-title">Money Transfer System</h1>
+
+  <div class="card-container">
+
+    <!-- USER LOGIN CARD -->
+    <div class="login-card">
+
+      <h2>User Login</h2>
+
+      <div *ngIf="step === 1">
+        <input
+          [(ngModel)]="userUsername"
+          placeholder="Username"
+          class="input-box"
+          type="text"
+        />
+
+        <input
+          [(ngModel)]="userPassword"
+          placeholder="Password"
+          class="input-box"
+          type="password"
+        />
+
+        <button
+          (click)="selectRoleAndLogin('USER')"
+          class="btn primary-btn">
+          Get OTP
+        </button>
+      </div>
+
+      <div *ngIf="step === 2 && selectedRole === 'USER'">
+        <p class="info-text">Enter OTP sent to backend</p>
+
+        <input
+          [(ngModel)]="userOtp"
+          placeholder="Enter OTP"
+          class="input-box"
+        />
+
+        <button
+          (click)="onVerify()"
+          class="btn success-btn">
+          Verify & Login
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ADMIN LOGIN CARD -->
+    <div class="login-card admin-card">
+
+      <h2>Admin Login</h2>
+
+      <div *ngIf="step === 1">
+        <input
+          [(ngModel)]="adminUsername"
+          placeholder="Admin Username"
+          class="input-box"
+          type="text"
+        />
+
+        <input
+          [(ngModel)]="adminPassword"
+          placeholder="Password"
+          class="input-box"
+          type="password"
+        />
+
+        <button
+          (click)="selectRoleAndLogin('OWNER')"
+          class="btn danger-btn">
+          Get OTP
+        </button>
+      </div>
+
+      <div *ngIf="step === 2 && selectedRole === 'OWNER'">
+        <p class="info-text">Enter OTP sent to backend</p>
+
+        <input
+          [(ngModel)]="adminOtp"
+          placeholder="Enter OTP"
+          class="input-box"
+        />
+
+        <button
+          (click)="onVerify()"
+          class="btn success-btn">
+          Verify & Login
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
